@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caseirinhos da Elis | Congelados & Assados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+        
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            scroll-behavior: smooth; 
+        }
+        
+        .active-filter { 
+            background-color: #92400e !important; 
+            color: white !important; 
+            transform: scale(1.05); 
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.3);
+        }
+
+        .product-card { 
+            transition: all 0.3s ease; 
+            overflow: hidden; 
+        }
+
+        .product-card:hover { 
+            transform: translateY(-5px); 
+        }
+
+        .product-img { 
+            width: 100%; 
+            height: 160px; 
+            object-fit: cover; 
+            border-radius: 1rem; 
+        }
+        
+        #cart-sidebar { 
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+
+        .cart-open { 
+            transform: translateX(0) !important; 
+        }
+
+        .btn-added { 
+            background-color: #059669 !important; 
+        }
+        
+        .qty-selector { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 12px; 
+            background: #f9f8f6; 
+            padding: 6px; 
+            border-radius: 12px; 
+            border: 1px solid #e7e5e4; 
+        }
+
+        .qty-btn { 
+            width: 28px; 
+            height: 28px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: white; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            color: #92400e; 
+            border: 1px solid #d6d3d1; 
+            transition: all 0.2s; 
+        }
+        
+        .option-check:checked + label { 
+            border-color: #92400e; 
+            background-color: #fef3c7; 
+            color: #92400e; 
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 px-6 py-4 border-b border-stone-100">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex flex-col">
+                <h1 class="text-2xl font-bold text-amber-800 tracking-tight leading-none">Caseirinhos da Elis</h1>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-amber-600 font-bold mt-1">O sabor da tradição em sua mesa</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative bg-amber-800 text-white p-2.5 rounded-full hover:bg-amber-900 transition shadow-lg">
+                    <i class="fas fa-shopping-basket text-lg"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-white">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-white/80 backdrop-blur-md py-6 px-6 sticky top-[72px] z-40 border-b border-stone-200">
+        <div class="max-w-md mx-auto flex gap-3">
+            <button onclick="filterProducts('congelados')" id="btn-congelados" class="flex-1 py-4 rounded-2xl font-bold uppercase tracking-wider transition-all bg-stone-100 text-stone-500 active-filter">
+                <i class="fas fa-snowflake mr-2"></i> Congelados
+            </button>
+            <button onclick="filterProducts('assados')" id="btn-assados" class="flex-1 py-4 rounded-2xl font-bold uppercase tracking-wider transition-all bg-stone-100 text-stone-500">
+                <i class="fas fa-fire mr-2"></i> Assados
+            </button>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-10 min-h-[60vh] pb-20">
+        <div id="section-congelados" class="product-section animate-fade-in">
+            <h3 class="text-xl font-bold text-amber-900 mb-8 flex items-center">
+                <span class="w-8 h-[2px] bg-amber-800 mr-3"></span> PARA TER SEMPRE EM CASA
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="product-card bg-white rounded-3xl p-5 shadow-sm border border-stone-100">
+                    <img src="https://imagens.mfrural.com.br/mfrural-produtos-us/199669-304240-1640637-pao-de-queijo-congelado-e-pao-de-queijo-recheado-congelado.jpg" alt="Pão de Queijo" class="product-img mb-4">
+                    <h4 class="font-bold text-xl mb-1 text-stone-900 italic text-center">Pão de Queijo</h4>
+                    <p class="text-[20px] font-black text-amber-600 uppercase text-center mb-4">R$ 25.00 (1kg)</p>
+                    <button onclick="addToCart('Pão de Queijo (Cong.)', 25.00, this, 1)" class="w-full bg-stone-900 text-white py-3 rounded-xl font-bold hover:bg-stone-800 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-3xl p-5 shadow-sm border border-stone-100">
+                    <img src="https://www.confeiteiradesucesso.com/wp-content/uploads/2020/10/biscoitoqueijomoldado.jpg" alt="Biscoito de Queijo" class="product-img mb-4">
+                    <h4 class="font-bold text-xl mb-1 text-stone-900 italic text-center">Biscoito de Queijo</h4>
+                    <p class="text-[20px] font-black text-amber-600 uppercase text-center mb-4">R$ 22.00 (1kg)</p>
+                    <button onclick="addToCart('Biscoito Queijo (Cong.)', 22.00, this, 1)" class="w-full bg-stone-900 text-white py-3 rounded-xl font-bold hover:bg-stone-800 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-3xl p-5 shadow-sm border border-amber-100 ring-2 ring-amber-50">
+                    <img src="https://queijodacanastra.com.br/wp-content/uploads/2016/03/nq-fresco.jpg" alt="Queijos" class="product-img mb-4">
+                    <h4 class="font-bold text-xl mb-1 text-amber-900 italic text-center">Queijo Fresco</h4>
+                    <p class="text-[20px] font-black text-amber-600 uppercase text-center mb-4">R$ 30.00 (un)</p>
+                    <button onclick="addToCart('Queijo Fresco', 35.00, this, 1)" class="w-full bg-amber-800 text-white py-3 rounded-xl font-bold hover:bg-amber-900 transition">Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-assados" class="product-section hidden">
+            <h3 class="text-xl font-bold text-orange-900 mb-8 flex items-center">
+                <span class="w-8 h-[2px] bg-orange-600 mr-3"></span> SAINDO DO FORNO AGORA
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://msabores.com/wp-content/uploads/2024/02/Design-sem-nome-1024x576.webp" alt="Pão de Queijo Assado" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Pão de Queijo</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 1.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-pq', -1)">-</button>
+                        <span id="qty-pq" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-pq', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Pão de Queijo Assado', 1.00, this, 'qty-pq')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYo-7uFRcj6wCHbdToBN-8XAnd_cPa-eCqNg&s" alt="Rosca" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Rosca Caseira</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 1.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-rosca', -1)">-</button>
+                        <span id="qty-rosca" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-rosca', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Rosca Caseira', 1.00, this, 'qty-rosca')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-amber-200 flex flex-col ring-2 ring-amber-50">
+                    <img src="https://msabores.com/wp-content/uploads/2025/11/Pao-Caseiro-Macio.webp" alt="Pão Caseiro" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-4">Pão Caseiro</h4>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between bg-stone-50 p-2 rounded-xl border border-stone-200">
+                            <span class="text-[20px] font-bold text-stone-600">MÉDIO (R$ 7.00)</span>
+                            <div class="flex items-center gap-2">
+                                <div class="flex border rounded-lg bg-white overflow-hidden">
+                                    <button onclick="changeQty('qty-pm', -1)" class="px-2 py-0.5 text-xs bg-stone-100">-</button>
+                                    <span id="qty-pm" class="px-2 py-0.5 text-xs font-bold">1</span>
+                                    <button onclick="changeQty('qty-pm', 1)" class="px-2 py-0.5 text-xs bg-stone-100">+</button>
+                                </div>
+                                <button onclick="addWithQty('Pão Caseiro Médio', 7.00, this, 'qty-pm')" class="bg-stone-900 text-white p-1.5 rounded-lg text-[10px]">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-orange-50 p-2 rounded-xl border border-orange-200">
+                            <span class="text-[20px] font-bold text-orange-800">GRANDE (R$ 10.00)</span>
+                            <div class="flex items-center gap-2">
+                                <div class="flex border rounded-lg bg-white overflow-hidden">
+                                    <button onclick="changeQty('qty-pg', -1)" class="px-2 py-0.5 text-xs bg-stone-100">-</button>
+                                    <span id="qty-pg" class="px-2 py-0.5 text-xs font-bold">1</span>
+                                    <button onclick="changeQty('qty-pg', 1)" class="px-2 py-0.5 text-xs bg-stone-100">+</button>
+                                </div>
+                                <button onclick="addWithQty('Pão Caseiro Grande', 10.00, this, 'qty-pg')" class="bg-orange-600 text-white p-1.5 rounded-lg text-[10px]">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://www.receitasnestle.com.br/sites/default/files/styles/recipe_detail_desktop_new/public/srh_recipes/a40ebc2e672f2774a97702f1aef5eca4.jpeg?itok=xHvsYh0i" alt="Biscoito" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Biscoito de Queijo</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 1.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-biscoito', -1)">-</button>
+                        <span id="qty-biscoito" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-biscoito', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Biscoito Assado', 1.00, this, 'qty-biscoito')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <!-- BOLOS -->
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://hortifrutibr.vtexassets.com/arquivos/ids/156197-1440-auto/Bolo-Redondo-sabor-Fuba-400g.webp?v=638671093203900000&format=webp&quality=8" alt="Bolo de Fubá" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Bolo de Fubá</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 10.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-fuba', -1)">-</button>
+                        <span id="qty-bolo-fuba" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-fuba', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Bolo de Fubá', 10.00, this, 'qty-bolo-fuba')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://s2-g1.glbimg.com/_6iyPpVP_WhTOveINl1T-0gpd6Q=/0x0:640x480/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2022/t/G/trAsc7QzAwCSQdCLDarQ/bolo-de-aipim.jpeg" alt="Bolo de Mandioca" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Bolo de Mandioca</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 10.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-mandioca', -1)">-</button>
+                        <span id="qty-bolo-mandioca" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-mandioca', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Bolo de Mandioca', 10.00, this, 'qty-bolo-mandioca')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://minhasreceitinhas.com.br/wp-content/uploads/2022/10/Bolo-de-macaxeira-com-trigo-PorkWord-1024x768.jpg" alt="Bolo de Trigo" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Bolo de Trigo</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 10.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-trigo', -1)">-</button>
+                        <span id="qty-bolo-trigo" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-trigo', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Bolo de Trigo', 10.00, this, 'qty-bolo-trigo')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://assets.instabuy.app.br/ib.item.image.large/l-5368bfaa09aa431e8583565535566ae0.jpeg" alt="Bolo de Cenoura" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Bolo de Cenoura</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 10.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-cenoura', -1)">-</button>
+                        <span id="qty-bolo-cenoura" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-cenoura', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Bolo de Cenoura', 10.00, this, 'qty-bolo-cenoura')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+
+                <div class="product-card bg-white p-4 rounded-3xl shadow-sm border border-orange-100 flex flex-col">
+                    <img src="https://www.bonsfluidos.com.br/wp-content/uploads/2021/02/aprenda-a-preparar-um-delicioso-bolo-formigueiro-para-se-deliciar-1103795.jpg" alt="Bolo Formigueiro" class="product-img mb-4">
+                    <h4 class="font-bold text-stone-800 text-center mb-1">Bolo Formigueiro</h4>
+                    <p class="text-[20px] font-black text-orange-500 uppercase text-center mb-4">R$ 10.00 un</p>
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-formigueiro', -1)">-</button>
+                        <span id="qty-bolo-formigueiro" class="font-bold text-sm w-4 text-center">1</span>
+                        <button class="qty-btn" onclick="changeQty('qty-bolo-formigueiro', 1)">+</button>
+                    </div>
+                    <button onclick="addWithQty('Bolo Formigueiro', 10.00, this, 'qty-bolo-formigueiro')" class="bg-orange-600 text-white w-full py-2.5 rounded-xl font-bold shadow-md hover:bg-orange-700 transition">Adicionar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-stone-200 py-8 px-6 mt-10">
+        <div class="container mx-auto text-center">
+            <div class="inline-flex items-center justify-center p-4 bg-amber-50 rounded-2xl border border-amber-100 mb-4">
+                <i class="fas fa-heart text-amber-600 mr-3 text-xl"></i>
+                <p class="text-sm text-amber-900 font-semibold">Caseirinhos da Elis: Sabor artesanal.</p>
+            </div>
+            <p class="text-stone-400 text-[10px] uppercase tracking-widest font-bold">© 2026 Caseirinhos da Elis/Distrito de Santa Rosa-GO.</p>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar" class="fixed top-0 right-0 w-85 h-full bg-white shadow-2xl z-[60] translate-x-full flex flex-col border-l border-stone-100">
+        <div class="p-6 bg-stone-900 text-white flex justify-between items-center">
+            <h3 class="font-bold uppercase tracking-widest text-sm">Meu Pedido</h3>
+            <button onclick="toggleCart()"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+        <div class="p-4 bg-stone-50 border-t border-stone-200 space-y-4">
+            <div>
+                <h4 class="text-[10px] font-black text-stone-400 uppercase mb-2 tracking-widest">Entrega / Retirada</h4>
+                <div class="flex gap-2">
+                    <div class="flex-1">
+                        <input type="radio" name="delivery" id="opt-retirada" class="hidden option-check" value="Retirada" checked onchange="toggleFields()">
+                        <label for="opt-retirada" class="block text-center p-2 rounded-xl border border-stone-200 text-[10px] font-bold cursor-pointer transition-all">Retirada</label>
+                    </div>
+                    <div class="flex-1">
+                        <input type="radio" name="delivery" id="opt-entrega" class="hidden option-check" value="Entrega" onchange="toggleFields()">
+                        <label for="opt-entrega" class="block text-center p-2 rounded-xl border border-stone-200 text-[10px] font-bold cursor-pointer transition-all">Entrega</label>
+                    </div>
+                </div>
+                <div id="address-field" class="hidden mt-2">
+                    <input type="text" id="user-address" placeholder="Rua, Número e Bairro" class="w-full p-3 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-[10px] font-black text-stone-400 uppercase mb-2 tracking-widest">Pagamento</h4>
+                <div class="flex gap-2">
+                    <div class="flex-1">
+                        <input type="radio" name="payment" id="pay-pix" class="hidden option-check" value="Pix" checked onchange="toggleFields()">
+                        <label for="pay-pix" class="block text-center p-2 rounded-xl border border-stone-200 text-[10px] font-bold cursor-pointer transition-all">Pix</label>
+                    </div>
+                    <div class="flex-1">
+                        <input type="radio" name="payment" id="pay-money" class="hidden option-check" value="Dinheiro" onchange="toggleFields()">
+                        <label for="pay-money" class="block text-center p-2 rounded-xl border border-stone-200 text-[10px] font-bold cursor-pointer transition-all">Dinheiro</label>
+                    </div>
+                </div>
+                <div id="change-field" class="hidden mt-2">
+                    <input type="text" id="user-change" placeholder="Precisa de troco para quanto?" class="w-full p-3 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-[10px] font-black text-stone-400 uppercase mb-2 tracking-widest">Observações</h4>
+                <textarea id="order-obs" rows="2" placeholder="Ex: Gosto do pão mais clarinho..." class="w-full p-3 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-amber-500 outline-none resize-none"></textarea>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-white">
+            <div class="flex justify-between font-bold text-lg mb-4 text-stone-900">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0.00</span>
+            </div>
+            <button onclick="finishOrder()" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-green-700 transition uppercase tracking-widest text-xs">Finalizar no WhatsApp</button>
+        </div>
+    </div>
+
+    <div id="overlay" onclick="toggleCart()" class="fixed inset-0 bg-stone-900/40 z-[55] hidden backdrop-blur-sm"></div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('elisCart')) || [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCart();
+            toggleFields();
+        });
+
+        function saveCart() {
+            localStorage.setItem('elisCart', JSON.stringify(cart));
+        }
+
+        function changeQty(id, delta) {
+            const el = document.getElementById(id);
+            let current = parseInt(el.innerText);
+            current += delta;
+            if (current < 1) current = 1;
+            el.innerText = current;
+        }
+
+        function toggleFields() {
+            const isEntrega = document.getElementById('opt-entrega').checked;
+            const isDinheiro = document.getElementById('pay-money').checked;
+            
+            document.getElementById('address-field').classList.toggle('hidden', !isEntrega);
+            document.getElementById('change-field').classList.toggle('hidden', !isDinheiro);
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.product-section').forEach(section => section.classList.add('hidden'));
+            document.querySelectorAll('button[id^="btn-"]').forEach(btn => btn.classList.remove('active-filter'));
+            document.getElementById('section-' + category).classList.remove('hidden');
+            document.getElementById('btn-' + category).classList.add('active-filter');
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('cart-open');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+
+        function addWithQty(name, price, btn, qtyId) {
+            const qty = parseInt(document.getElementById(qtyId).innerText);
+            addToCart(name, price, btn, qty);
+            document.getElementById(qtyId).innerText = 1;
+        }
+
+        function addToCart(name, price, btn, amount = 1) {
+            const index = cart.findIndex(item => item.name === name);
+
+            if (index > -1) {
+                cart[index].qty += amount;
+            } else {
+                cart.push({ name, price, qty: amount });
+            }
+
+            saveCart();
+            updateCart();
+
+            const original = btn.innerHTML;
+            btn.innerText = "✓ Adicionado";
+            btn.classList.add('btn-added');
+
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.classList.remove('btn-added');
+            }, 1000);
+        }
+
+        function removeFromCart(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+
+            saveCart();
+            updateCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            const countLabel = document.getElementById('cart-count');
+            const totalLabel = document.getElementById('cart-total');
+            
+            container.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                count += item.qty;
+
+                container.innerHTML += `
+                    <div class="flex justify-between items-center bg-stone-50 p-3 rounded-xl border border-stone-100">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-stone-800 text-xs">${item.name}</span>
+                            <span class="text-[10px] text-orange-600 font-bold uppercase tracking-wider">
+                                ${item.qty}x R$ ${item.price.toFixed(2)}
+                            </span>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 p-2">
+                            <i class="fas fa-trash-alt text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-stone-400 text-xs mt-10">Sua cesta está vazia.</p>';
+            }
+
+            totalLabel.innerText = `R$ ${total.toFixed(2)}`;
+            countLabel.innerText = count;
+        }
+
+        function finishOrder() {
+            if (cart.length === 0) return alert("Seu carrinho está vazio!");
+
+            const deliveryType = document.querySelector('input[name="delivery"]:checked').value;
+            const paymentType = document.querySelector('input[name="payment"]:checked').value;
+            const address = document.getElementById('user-address').value;
+            const change = document.getElementById('user-change').value;
+            const obs = document.getElementById('order-obs').value;
+
+            if (deliveryType === 'Entrega' && !address) {
+                return alert("Por favor, informe o endereço!");
+            }
+
+            let totalFinal = 0;
+            let message = "🥯 *NOVO PEDIDO - CASEIRINHOS DA ELIS* %0A%0A";
+
+            cart.forEach(item => {
+                let subtotal = item.price * item.qty;
+                totalFinal += subtotal;
+                message += `• *${item.qty}x* ${item.name} - R$ ${subtotal.toFixed(2)}%0A`;
+            });
+
+            message += `%0A📍 *TIPO:* ${deliveryType}`;
+            if (deliveryType === 'Entrega') message += `%0A🏠 *ENDEREÇO:* ${address}`;
+            message += `%0A💳 *PAGAMENTO:* ${paymentType}`;
+            if (paymentType === 'Dinheiro' && change) message += `%0A💵 *TROCO PARA:* ${change}`;
+            if (obs) message += `%0A📝 *OBS:* ${obs}`;
+            message += `%0A%0A💰 *TOTAL: R$ ${totalFinal.toFixed(2)}*`;
+
+            const phone = "996313040"; // COLOQUE SEU WHATSAPP AQUI COM DDD
+            window.open(`https://wa.me/${phone}?text=${message}`);
+        }
+    </script>
+</body>
+</html>
